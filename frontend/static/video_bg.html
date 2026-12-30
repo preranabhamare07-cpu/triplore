@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triplore background video</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0C333B;
+    }
+
+    .video-shell {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Scale 16:9 YouTube iframe to behave like object-fit: cover */
+    #player {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100vw, 177.78vh);
+      height: max(100vh, 56.25vw);
+      transform: translate(-50%, -50%) scale(1.1);
+      border: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    #player.is-ready {
+      opacity: 1;
+    }
+
+    /* Subtle blur mode for the outer dashboard backdrop (dark theme) */
+    body.mode-backdrop #player {
+      filter: blur(6px) brightness(0.60) saturate(0.88);
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+
+    body.mode-backdrop .video-veil {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        155deg,
+        rgba(4, 18, 22, 0.56) 0%,
+        rgba(7, 36, 42, 0.48) 48%,
+        rgba(3, 14, 18, 0.68) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Crisp dark-mode veil behind the hero/search input box */
+    body.mode-hero #player {
+      filter: brightness(0.80) saturate(1.04);
+    }
+
+    body.mode-hero .video-veil {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        102deg,
+        rgba(5, 22, 27, 0.86) 0%,
+        rgba(7, 31, 38, 0.62) 42%,
+        rgba(5, 22, 27, 0.16) 100%
+      );
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="video-shell">
+    <div id="player"></div>
+    <div class="video-veil"></div>
+  </div>
+
+  <script>
+    const VIDEO_ID = "7g3a_GqPo5E";
+    const CLIP_START_SECONDS = 5;  // Skip the first 5 seconds
+    const CLIP_END_SECONDS = 65;   // Loop 1 full minute (0:05 to 1:05)
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode") === "hero" ? "hero" : "backdrop";
+    document.body.classList.add("mode-" + mode);
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let player;
+    let loopTimer;
+
+    function loadYouTubeAPI() {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(script);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("player", {
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: prefersReducedMotion ? 0 : 1,
+          mute: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          loop: 1,
+          modestbranding: 1,
+          playlist: VIDEO_ID,
+          playsinline: 1,
+          rel: 0,
+          start: CLIP_START_SECONDS,
+          end: CLIP_END_SECONDS
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange
+        }
+      });
+    };
+
+    function onPlayerReady(event) {
+      const iframe = event.target.getIframe();
+      if (iframe) {
+        iframe.setAttribute("id", "player");
+        iframe.setAttribute("title", "Triplore background travel video");
+        iframe.setAttribute("tabindex", "-1");
+      }
+
+      if (prefersReducedMotion) {
+        return;
+      }
+
+      event.target.mute();
+      event.target.seekTo(CLIP_START_SECONDS, true);
+      event.target.playVideo();
+
+      // Fade in smoothly after playback begins
+      setTimeout(() => {
+        const frame = document.getElementById("player");
+        if (frame) frame.classList.add("is-ready");
+      }, 650);
+
+      // Strictly loop the window from 0:05 to 1:05 seamlessly
+      clearInterval(loopTimer);
+      loopTimer = setInterval(() => {
+        if (!player || typeof player.getCurrentTime !== "function") return;
+        const t = player.getCurrentTime();
+        if (t >= CLIP_END_SECONDS - 0.35 || (t > 0 && t < CLIP_START_SECONDS - 0.6)) {
+          player.seekTo(CLIP_START_SECONDS, true);
+          player.playVideo();
+        }
+      }, 350);
+    }
+
+    function onPlayerStateChange(event) {
+      if (prefersReducedMotion) return;
+
+      if (event.data === YT.PlayerState.PLAYING) {
+        const frame = document.getElementById("player");
+        if (frame) frame.classList.add("is-ready");
+      }
+
+      if (event.data === YT.PlayerState.ENDED) {
+        event.target.seekTo(CLIP_START_SECONDS, true);
+        event.target.playVideo();
+      }
+    }
+
+    loadYouTubeAPI();
+  </script>
+</body>
+</html>

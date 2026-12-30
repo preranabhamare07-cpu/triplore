@@ -1,0 +1,17 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "dark"
+primaryColor = "#0F8B96"
+backgroundColor = "#071C21"
+secondaryBackgroundColor = "#0E2D35"
+textColor = "#EEF6F7"
+borderColor = "#1F4B54"
+linkColor = "#5EEAD4"
+baseRadius = "14px"
+buttonRadius = "999px"
+paddingTop = "1rem"
+paddingBottom = "2rem"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap"

@@ -1,0 +1,1145 @@
+/* ============================================================
+   Triplore — Custom Theme & 3D Interactive Styles
+   Palette inspired by the uploaded coastal travel reference:
+     Deep Ocean Teal : #0C333B
+     Primary Teal    : #0D7C86
+     Bright Aqua     : #4FD1C5
+     Misty Seafoam   : #EAF2F3
+     Ink Text        : #0F1F24
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* 1. Outer ambient background replaced by the softly blurred looping travel video */
+html {
+    background: #0C333B !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+}
+
+body,
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: transparent !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow: visible !important;
+    height: auto !important;
+}
+
+/* Fixed full-viewport video backdrop sitting behind the entire dashboard */
+.st-key-outer_video_bg {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    background:
+        radial-gradient(circle at 88% 42%, rgba(246, 214, 166, 0.25) 0%, rgba(246, 214, 166, 0) 36%),
+        linear-gradient(155deg, #1E4F57 0%, #0C333B 100%);
+}
+
+.st-key-outer_video_bg > div,
+.st-key-outer_video_bg [data-testid="stElementContainer"],
+.st-key-outer_video_bg [data-testid="stIFrame"],
+.st-key-outer_video_bg iframe {
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    border: none !important;
+    display: block !important;
+    pointer-events: none !important;
+}
+
+/* Hide Streamlit chrome clutter while keeping layout clean */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    z-index: 5;
+}
+
+/* Ensure the full page scrolls smoothly without clipping below 100vh */
+[data-testid="stAppViewContainer"] {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh !important;
+}
+
+[data-testid="stMain"] {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 100vh !important;
+}
+
+/* Center floating dark frosted glass app shell so blurred video peeks softly through */
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    max-width: 980px !important;
+    width: calc(100% - 2rem) !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    margin: 1.25rem auto 2.5rem auto !important;
+    padding: 0 0 1.65rem 0 !important;
+    background: rgba(8, 30, 36, 0.78) !important;
+    border-radius: 30px;
+    border: 1.5px solid rgba(124, 238, 228, 0.18);
+    box-shadow:
+        0 40px 96px -22px rgba(0, 10, 14, 0.82),
+        0 18px 44px -18px rgba(4, 20, 24, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: visible !important;
+    position: relative;
+    z-index: auto;
+}
+
+/* Hero + search input wrapper with crisp looping video behind it */
+.st-key-hero_stage {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: 1.15rem !important;
+    gap: 0 !important;
+}
+
+.st-key-hero_video_layer {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+.st-key-hero_video_layer > div,
+.st-key-hero_video_layer [data-testid="stElementContainer"],
+.st-key-hero_video_layer [data-testid="stIFrame"],
+.st-key-hero_video_layer iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    border: none !important;
+    display: block !important;
+    pointer-events: none !important;
+}
+
+/* Slight extra blur behind the lower dashboard content panels */
+.st-key-main_content_pad {
+    position: relative;
+    z-index: 3;
+}
+
+/* Inner horizontal padding for sections below the edge-to-edge hero */
+.triplore-section-pad {
+    padding: 0 2rem;
+}
+
+/* ------------------------------------------------------------
+   2. Hero Banner (Edge-to-edge video + fallback artwork + headline)
+   ------------------------------------------------------------ */
+.triplore-hero {
+    position: relative;
+    min-height: 365px;
+    padding: 1.65rem 2.4rem 3.1rem 2.4rem;
+    background: transparent;
+    overflow: hidden;
+    perspective: 1200px;
+    z-index: 2;
+}
+
+.triplore-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.triplore-hero .triplore-bg-img {
+    object-position: right center;
+}
+
+.triplore-hero:hover .triplore-bg-img {
+    transform: scale(1.03);
+}
+
+.triplore-dest-card:hover .triplore-bg-img {
+    transform: scale(1.08);
+}
+
+.triplore-banner .triplore-bg-img {
+    object-position: right center;
+}
+
+.triplore-banner:hover .triplore-bg-img {
+    transform: scale(1.04);
+}
+
+/* Soft left-side dark ocean readability veil (lets video show cleanly on right) */
+.triplore-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        98deg,
+        rgba(5, 22, 27, 0.84) 0%,
+        rgba(7, 30, 36, 0.56) 38%,
+        rgba(5, 22, 27, 0.10) 68%,
+        rgba(5, 22, 27, 0.04) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Soft bottom fade blending the video stage smoothly into the dark shell */
+.triplore-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    background: linear-gradient(180deg, rgba(8, 30, 36, 0) 0%, rgba(8, 30, 36, 0.42) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.triplore-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 470px;
+    transform-style: preserve-3d;
+}
+
+.triplore-topbar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.6rem;
+}
+
+.triplore-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #F2FAFA;
+    letter-spacing: -0.02em;
+}
+
+.triplore-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #16A5B2 0%, #0B5560 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 18px -6px rgba(22, 165, 178, 0.55);
+}
+
+.triplore-phase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(8, 30, 36, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(124, 238, 228, 0.28);
+    color: #E5F6F7;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* ------------------------------------------------------------
+   Animation Keyframes (subtle, premium motion)
+   ------------------------------------------------------------ */
+@keyframes triploreFadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes triploreSoftScale {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes triplorePulseDot {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.22);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(13, 148, 136, 0.06);
+    }
+}
+
+@keyframes triplorePop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.triplore-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0D9488;
+    animation: triplorePulseDot 2.4s ease-in-out infinite;
+}
+
+.triplore-script {
+    font-family: 'Caveat', cursive;
+    font-size: 2.35rem;
+    line-height: 1.05;
+    font-weight: 700;
+    color: #5EEAD4;
+    margin: 0 0 0.25rem 0;
+}
+
+.triplore-headline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3.15rem;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: #F4FBFB;
+    margin: 0;
+    text-shadow: 0 4px 20px rgba(0, 12, 16, 0.42);
+}
+
+.triplore-headline span.accent {
+    color: #5EEAD4;
+}
+
+.triplore-sub {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: rgba(226, 242, 244, 0.88);
+    margin: 0.75rem 0 0 0;
+    max-width: 300px;
+}
+
+/* Subtle floating 3D dark-glass badge inside hero (right bottom corner) */
+.triplore-hero-3d-badge {
+    position: absolute;
+    right: 2.2rem;
+    bottom: 2.9rem;
+    z-index: 3;
+    background: rgba(8, 30, 36, 0.76);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(124, 238, 228, 0.28);
+    border-radius: 16px;
+    padding: 0.65rem 0.95rem;
+    box-shadow:
+        0 18px 34px -12px rgba(0, 10, 14, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transform: rotateY(-8deg) rotateX(4deg);
+    animation: triploreFloat 5.5s ease-in-out infinite;
+}
+
+.triplore-hero-3d-badge .badge-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5EEAD4;
+}
+
+.triplore-hero-3d-badge .badge-value {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #F2FAFA;
+}
+
+@keyframes triploreFloat {
+    0%, 100% { transform: translateY(0px) rotateY(-8deg) rotateX(4deg); }
+    50%      { transform: translateY(-9px) rotateY(-3deg) rotateX(2deg); }
+}
+
+/* ------------------------------------------------------------
+   3. Floating White Pill Search Bar (sits right inside the video box)
+   ------------------------------------------------------------ */
+.st-key-hero_search_wrap {
+    margin: -1.6rem 2.2rem 0.6rem 2.2rem !important;
+    position: relative;
+    z-index: 10;
+}
+
+.st-key-hero_search_form [data-testid="stForm"] {
+    background: rgba(9, 34, 41, 0.86) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(124, 238, 228, 0.28) !important;
+    border-radius: 999px !important;
+    padding: 0.38rem 0.5rem 0.38rem 1.15rem !important;
+    box-shadow:
+        0 18px 38px -12px rgba(0, 10, 14, 0.62),
+        0 4px 12px -4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Reset nested input border inside pill search */
+.st-key-hero_search_form [data-baseweb="input"],
+.st-key-hero_search_form [data-baseweb="base-input"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.st-key-hero_search_form [data-testid="stTextInput"] input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    color: #F2FAFA !important;
+    padding: 0.45rem 0.2rem !important;
+}
+
+.st-key-hero_search_form [data-testid="stTextInput"] input::placeholder {
+    color: #93B6BC !important;
+}
+
+.st-key-hero_search_form button[kind="primaryFormSubmit"] {
+    background: linear-gradient(145deg, #13939E 0%, #0B6E75 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1.25rem !important;
+    box-shadow: 0 10px 22px -8px rgba(13, 124, 134, 0.65) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.st-key-hero_search_form button[kind="primaryFormSubmit"]:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 26px -8px rgba(13, 124, 134, 0.8) !important;
+}
+
+.st-key-hero_search_form button[kind="primaryFormSubmit"]:active {
+    transform: scale(0.97);
+}
+
+/* ------------------------------------------------------------
+   3b. Clickable Destination Suggestion Chips
+   ------------------------------------------------------------ */
+.st-key-suggestion_chips_row {
+    margin: 0.65rem 0.2rem 0 0.2rem !important;
+    animation: triploreFadeSlideUp 0.45s ease both;
+}
+
+.triplore-chips-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #CBE4E7;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.st-key-suggestion_chips_row button {
+    border-radius: 999px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    padding: 0.26rem 0.8rem !important;
+    min-height: 2rem !important;
+    background: rgba(9, 34, 41, 0.78) !important;
+    color: #E7F5F6 !important;
+    border: 1px solid rgba(124, 238, 228, 0.28) !important;
+    box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.55) !important;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.st-key-suggestion_chips_row button:hover {
+    transform: translateY(-2px);
+    background: rgba(15, 58, 68, 0.92) !important;
+    border-color: #5EEAD4 !important;
+    color: #5EEAD4 !important;
+    box-shadow: 0 10px 18px -10px rgba(94, 234, 212, 0.35) !important;
+}
+
+.st-key-suggestion_chips_row button:active {
+    transform: scale(0.96);
+}
+
+.st-key-suggestion_chips_row button[kind="primary"] {
+    background: linear-gradient(145deg, #13939E 0%, #0B6E75 100%) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: 0 10px 20px -10px rgba(13, 124, 134, 0.65) !important;
+    animation: triplorePop 0.28s ease;
+}
+
+/* ------------------------------------------------------------
+   4. Floating 4-Photo Quick Category Bar (circular photographs)
+   ------------------------------------------------------------ */
+.st-key-category_bar {
+    margin: 1rem 2.2rem 1.5rem 2.2rem !important;
+    position: relative;
+    z-index: 4;
+    background: rgba(11, 39, 46, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(124, 238, 228, 0.2);
+    border-radius: 24px;
+    padding: 1.15rem 1.25rem 1.05rem 1.25rem !important;
+    box-shadow:
+        0 18px 34px -18px rgba(0, 10, 14, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: visible !important;
+}
+
+.cat-orb-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0 0.45rem 0;
+    perspective: 700px;
+}
+
+.cat-photo-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid rgba(235, 248, 249, 0.82);
+    box-shadow:
+        0 14px 26px -10px rgba(0, 0, 0, 0.65),
+        0 0 0 1.5px rgba(94, 234, 212, 0.22);
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        border-color 0.25s ease;
+    position: relative;
+    background: #0E2D35;
+}
+
+.cat-photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-photo-circle.active {
+    transform: translateY(-5px) scale(1.07) rotateX(10deg);
+    border-color: #FFFFFF;
+    box-shadow:
+        0 18px 30px -10px rgba(13, 124, 134, 0.55),
+        0 0 0 3.5px #0D7C86;
+    animation: triplorePop 0.32s ease;
+}
+
+.cat-orb-wrap:hover .cat-photo-circle {
+    transform: translateY(-6px) scale(1.09) rotateX(12deg) rotateY(-6deg);
+    box-shadow:
+        0 20px 34px -10px rgba(12, 51, 59, 0.5),
+        0 0 0 3px rgba(13, 124, 134, 0.45);
+}
+
+.cat-orb-wrap:hover .cat-photo-circle img {
+    transform: scale(1.1);
+}
+
+/* Style category toggle buttons cleanly under circular photos */
+.st-key-category_bar button {
+    border-radius: 999px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    padding: 0.34rem 0.75rem !important;
+    min-height: 2.25rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.st-key-category_bar button:hover {
+    transform: translateY(-2px);
+}
+
+.st-key-category_bar button:active {
+    transform: scale(0.96);
+}
+
+/* ------------------------------------------------------------
+   5. Section Header & 3D View Switcher
+   ------------------------------------------------------------ */
+.st-key-main_content_pad {
+    padding: 0 2.2rem !important;
+}
+
+.triplore-sec-title {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: #F2FAFA;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.triplore-sec-sub {
+    font-size: 0.84rem;
+    color: #9CC0C6;
+    margin-top: 0.15rem;
+}
+
+/* ------------------------------------------------------------
+   6. Popular Destination Cards (3D Variations!)
+   ------------------------------------------------------------ */
+.triplore-card-stage {
+    perspective: 1100px;
+    padding: 0.35rem 0 0.2rem 0;
+    animation: triploreFadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.triplore-card-stage.delay-1 { animation-delay: 0.08s; }
+.triplore-card-stage.delay-2 { animation-delay: 0.16s; }
+
+.triplore-dest-card {
+    position: relative;
+    height: 295px;
+    border-radius: 22px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+        0 20px 36px -18px rgba(12, 51, 59, 0.55),
+        0 2px 6px rgba(12, 51, 59, 0.12);
+    transform-style: preserve-3d;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Subtle dark-teal scrim for crisp white overlay text */
+.triplore-dest-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(12, 51, 59, 0.06) 0%,
+        rgba(12, 51, 59, 0.12) 45%,
+        rgba(7, 30, 36, 0.88) 100%
+    );
+    z-index: 1;
+}
+
+/* Gloss sheen streak */
+.triplore-dest-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0) 38%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 3D Mode: Perspective Tilt (default showcase) */
+.triplore-dest-card.mode-tilt:hover {
+    transform: translateY(-10px) rotateX(6deg) rotateY(-8deg) scale(1.025);
+    box-shadow:
+        16px 28px 46px -18px rgba(7, 35, 41, 0.65),
+        0 0 0 1.5px rgba(79, 209, 197, 0.55);
+}
+
+/* 3D Mode: Floating Deck (angled 3D fan out) */
+.triplore-dest-card.mode-deck.pos-0 {
+    transform: rotateY(16deg) rotateZ(-2deg) translateZ(-10px);
+}
+.triplore-dest-card.mode-deck.pos-1 {
+    transform: translateY(-10px) translateZ(26px) scale(1.04);
+    box-shadow: 0 30px 54px -18px rgba(7, 35, 41, 0.68);
+}
+.triplore-dest-card.mode-deck.pos-2 {
+    transform: rotateY(-16deg) rotateZ(2deg) translateZ(-10px);
+}
+.triplore-dest-card.mode-deck:hover {
+    transform: translateY(-16px) translateZ(40px) rotateY(0deg) rotateZ(0deg) scale(1.05);
+    z-index: 5;
+}
+
+/* 3D Mode: Classic clean lift */
+.triplore-dest-card.mode-classic:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -16px rgba(12, 51, 59, 0.58);
+}
+
+.triplore-card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    background: rgba(12, 51, 59, 0.58);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+}
+
+.triplore-card-heart {
+    position: absolute;
+    top: 11px;
+    right: 12px;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    color: #FFFFFF;
+}
+
+.triplore-card-heart.saved {
+    background: #FFFFFF;
+    color: #E11D48;
+    animation: triplorePop 0.3s ease;
+}
+
+.triplore-card-body {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 3;
+    color: #FFFFFF;
+    transform: translateZ(20px);
+}
+
+.triplore-card-name {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.triplore-card-sub {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(235, 245, 246, 0.88);
+    margin-top: 0.2rem;
+}
+
+.triplore-card-tags {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #7CEEE4;
+    margin-top: 0.48rem;
+    letter-spacing: 0.02em;
+}
+
+/* Action pills neatly docked under each card */
+.st-key-dest_actions_Bali button,
+.st-key-dest_actions_Maldives button,
+.st-key-dest_actions_Switzerland button {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    padding: 0.34rem 0.7rem !important;
+    min-height: 2.1rem !important;
+    border-radius: 999px !important;
+}
+
+/* ------------------------------------------------------------
+   7. Seasonal / Summer Getaway Banner (matches photo bottom banner)
+   ------------------------------------------------------------ */
+.triplore-banner {
+    position: relative;
+    border-radius: 24px;
+    min-height: 195px;
+    padding: 1.85rem 2.1rem;
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    box-shadow:
+        0 22px 44px -20px rgba(12, 51, 59, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    margin-top: 0.6rem;
+}
+
+.triplore-banner:hover {
+    transform: translateY(-4px) rotateX(2deg);
+    box-shadow: 0 28px 50px -20px rgba(12, 51, 59, 0.72);
+}
+
+.triplore-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        96deg,
+        rgba(12, 51, 59, 0.94) 0%,
+        rgba(12, 66, 75, 0.85) 42%,
+        rgba(12, 51, 59, 0.14) 72%,
+        rgba(12, 51, 59, 0.05) 100%
+    );
+    z-index: 1;
+}
+
+.triplore-banner-text {
+    position: relative;
+    z-index: 2;
+    max-width: 390px;
+    color: #FFFFFF;
+}
+
+.triplore-banner-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7CEEE4;
+    margin-bottom: 0.25rem;
+}
+
+.triplore-banner-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 0.45rem 0;
+}
+
+.triplore-banner-desc {
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: rgba(235, 245, 246, 0.9);
+    margin: 0;
+}
+
+/* Doodle dashed plane SVG positioned gracefully in banner */
+.triplore-banner-doodle {
+    position: absolute;
+    left: 38%;
+    bottom: 14px;
+    z-index: 2;
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+/* CTA button tucked cleanly below/overlapping banner left */
+.st-key-banner_cta_wrap {
+    margin: -3.95rem 0 1.45rem 2.1rem !important;
+    position: relative;
+    z-index: 5;
+}
+
+.st-key-banner_cta_wrap button {
+    background: #FFFFFF !important;
+    color: #0C333B !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 800 !important;
+    font-size: 0.85rem !important;
+    padding: 0.48rem 1.25rem !important;
+    box-shadow: 0 10px 22px -8px rgba(4, 21, 26, 0.5) !important;
+    transition: transform 0.2s ease !important;
+}
+
+.st-key-banner_cta_wrap button:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: #EAF7F7 !important;
+}
+
+/* ------------------------------------------------------------
+   8. Glass Trip Summary & Planner Panels + Entrance Transitions
+   ------------------------------------------------------------ */
+.st-key-planner_panel,
+.st-key-summary_panel,
+.st-key-wishlist_panel,
+.st-key-roadmap_panel,
+.st-key-interests_panel {
+    background: rgba(11, 39, 46, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(124, 238, 228, 0.2);
+    border-radius: 22px;
+    padding: 1.35rem 1.5rem !important;
+    box-shadow: 0 16px 34px -20px rgba(0, 10, 14, 0.7);
+    animation: triploreSoftScale 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.st-key-summary_panel {
+    margin-bottom: 1.15rem !important;
+    border: 1.5px solid rgba(94, 234, 212, 0.34);
+    box-shadow: 0 20px 42px -20px rgba(15, 139, 150, 0.35);
+}
+
+/* Breadcrumb strip shown when switching from landing to results */
+.triplore-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #9CC0C6;
+    margin-bottom: 0.55rem;
+}
+
+.triplore-breadcrumb span.current {
+    color: #5EEAD4;
+    background: rgba(94, 234, 212, 0.14);
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+}
+
+/* ------------------------------------------------------------
+   8b. Custom Traveller Stepper (+ / -) & Preset Chips
+   ------------------------------------------------------------ */
+.triplore-stepper-display {
+    text-align: center;
+    padding: 0.35rem 0.4rem;
+    background: rgba(7, 28, 33, 0.86);
+    border: 1px solid rgba(124, 238, 228, 0.26);
+    border-radius: 14px;
+    min-height: 2.55rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.triplore-stepper-count {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #F2FAFA;
+    line-height: 1.05;
+}
+
+.triplore-stepper-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #9CC0C6;
+}
+
+.st-key-planner_traveller_stepper button,
+.st-key-summary_traveller_stepper button {
+    border-radius: 14px !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    min-height: 2.55rem !important;
+    transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+.st-key-planner_traveller_stepper button:hover:not(:disabled),
+.st-key-summary_traveller_stepper button:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.st-key-planner_traveller_stepper button:active:not(:disabled),
+.st-key-summary_traveller_stepper button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* ------------------------------------------------------------
+   8c. Interactive Month Selector Grid & Preference Buttons
+   ------------------------------------------------------------ */
+.triplore-control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.6rem 0 0.4rem 0;
+}
+
+.triplore-control-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ECF7F8;
+}
+
+.triplore-season-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #5EEAD4;
+    background: rgba(94, 234, 212, 0.14);
+    border: 1px solid rgba(94, 234, 212, 0.26);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.st-key-planner_month_grid button {
+    border-radius: 12px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    padding: 0.38rem 0.25rem !important;
+    min-height: 2.2rem !important;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
+}
+
+.st-key-planner_month_grid button:hover {
+    transform: translateY(-2px);
+    border-color: #0D7C86 !important;
+}
+
+.st-key-planner_month_grid button:active {
+    transform: scale(0.96);
+}
+
+.st-key-planner_pref_grid button,
+.st-key-interests_pref_grid button {
+    border-radius: 14px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    padding: 0.45rem 0.65rem !important;
+    min-height: 2.45rem !important;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.st-key-planner_pref_grid button:hover,
+.st-key-interests_pref_grid button:hover {
+    transform: translateY(-2px);
+}
+
+.st-key-planner_pref_grid button:active,
+.st-key-interests_pref_grid button:active {
+    transform: scale(0.96);
+}
+
+.st-key-planner_pref_grid button[kind="primary"],
+.st-key-interests_pref_grid button[kind="primary"] {
+    box-shadow: 0 10px 18px -10px rgba(13, 124, 134, 0.65) !important;
+    animation: triplorePop 0.26s ease;
+}
+
+/* Smooth animated section wrapper for results/tabs */
+.triplore-result-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.35rem 0 0.7rem 0;
+}
+
+.triplore-tag-chip {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #7CEEE4;
+    background: rgba(15, 139, 150, 0.22);
+    border: 1px solid rgba(94, 234, 212, 0.34);
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+    animation: triploreFadeSlideUp 0.35s ease both;
+}
+
+/* ------------------------------------------------------------
+   9. Dark Ocean-Teal Bottom Navigation Bar (exact photo match)
+   ------------------------------------------------------------ */
+.st-key-bottom_nav_shell {
+    margin: 1.35rem 2.2rem 0 2.2rem !important;
+    background: linear-gradient(180deg, rgba(10, 38, 45, 0.94) 0%, rgba(5, 22, 27, 0.96) 100%);
+    border: 1px solid rgba(124, 238, 228, 0.16);
+    border-radius: 22px;
+    padding: 0.55rem 0.7rem !important;
+    box-shadow:
+        0 18px 34px -16px rgba(0, 8, 12, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.st-key-bottom_nav_shell button {
+    background: transparent !important;
+    border: none !important;
+    color: rgba(226, 241, 243, 0.78) !important;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+    border-radius: 14px !important;
+    padding: 0.48rem 0.4rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.st-key-bottom_nav_shell button:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+}
+
+.st-key-bottom_nav_shell button[kind="primary"] {
+    background: rgba(79, 209, 197, 0.18) !important;
+    color: #7CEEE4 !important;
+    font-weight: 800 !important;
+    box-shadow: inset 0 0 0 1px rgba(124, 238, 228, 0.35) !important;
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 720px) {
+    .block-container {
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+    .triplore-hero {
+        padding: 1.3rem 1.2rem 3.2rem 1.2rem;
+        min-height: 360px;
+    }
+    .triplore-headline {
+        font-size: 2.3rem;
+    }
+    .triplore-hero-3d-badge {
+        display: none;
+    }
+    .st-key-hero_search_wrap,
+    .st-key-category_bar,
+    .st-key-bottom_nav_shell {
+        margin-left: 1rem !important;
+        margin-right: 1rem !important;
+    }
+    .st-key-main_content_pad {
+        padding: 0 1rem !important;
+    }
+    .st-key-banner_cta_wrap {
+        margin: -3.6rem 0 1.2rem 1.2rem !important;
+    }
+}
