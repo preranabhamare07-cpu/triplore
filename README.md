@@ -1,4 +1,4 @@
-# Triplore (TripWise AI) — Basic Travel Planning App
+# Triplore — Basic Travel Planning App
 
 A beginner-friendly travel-planning application built with:
 
@@ -34,24 +34,3 @@ Triplore/
 - [ ] **Phase 5:** Attractions integration (`GET /attractions`)
 - [ ] **Phase 6:** Connect Streamlit frontend with FastAPI backend
 - [ ] **Phase 7:** Test with different destinations and refine error handling
-
-## How to Set Up and Run (Phase 1)
-
-1. Create and activate a virtual environment:
-
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
-
-2. Install dependencies:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-3. Run the Streamlit landing page:
-
-   ```powershell
-   streamlit run frontend/app.py
-   ```
